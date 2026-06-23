@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quebec Support & Income Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #333; min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 10px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #667eea; margin-bottom: 10px; }
+        .subtitle { color: #666; margin-bottom: 20px; font-size: 1.1em; }
+        .crisis { background: #ff6b6b; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+        .search-box { width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #667eea; border-radius: 5px; font-size: 1em; }
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .filter-btn { padding: 8px 16px; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 20px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        .filter-btn.active, .filter-btn:hover { background: #667eea; color: white; }
+        .resources { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 20px; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 12px rgba(0,0,0,0.15); }
+        .category { display: inline-block; background: #667eea; color: white; padding: 4px 10px; border-radius: 15px; font-size: 0.8em; font-weight: bold; margin-bottom: 10px; }
+        .card h3 { color: #667eea; margin-bottom: 10px; }
+        .card p { color: #666; margin-bottom: 10px; line-height: 1.6; }
+        .details { background: #f0f0f0; padding: 10px; border-radius: 5px; margin-bottom: 10px; font-size: 0.9em; }
+        .card a { display: inline-block; background: #667eea; color: white; padding: 8px 16px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 10px; transition: background 0.3s; }
+        .card a:hover { background: #764ba2; }
+        .no-results { text-align: center; padding: 40px; color: #666; }
+        footer { text-align: center; margin-top: 30px; color: #666; }
+        footer a { color: #667eea; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇨🇦 Quebec Support & Income Guide</h1>
+        <p class="subtitle">Find financial aid, legal support, and income strategies for Quebecers</p>
+        <div class="crisis">⚠️ In Crisis? Call <strong>9-8-8</strong> (Canada Suicide Prevention) or <strong>1-866-277-3553</strong> (Quebec)</div>
+        
+        <input type="text" class="search-box" id="searchBox" placeholder="Search for help... (e.g., 'welfare appeal', 'food bank', 'income', 'legal aid')">
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="welfare">Welfare & Appeals</button>
+            <button class="filter-btn" data-filter="legal">Legal Aid</button>
+            <button class="filter-btn" data-filter="income">Income Strategies</button>
+            <button class="filter-btn" data-filter="emergency">Emergency Help</button>
+            <button class="filter-btn" data-filter="disability">Disability Support</button>
+        </div>
+        
+        <div class="resources" id="resources"></div>
+        
+        <footer>
+            <p>📚 This guide is based on official Quebec government resources and community organizations.</p>
+            <p>Last updated: June 2026 | <a href="https://www.raddyner.com" target="_blank">← Back to The Wellness Sage</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const resources = [
+            { id: 1, title: "Application for Review (Form FO-0023A)", category: "welfare", description: "Contest a welfare decision through an official review process.", details: "Timeline: 90 days to contest a decision from MTESS", link: "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/emploi-solidarite-sociale/aide-sociale-solidarite-sociale/FO-0023A-app-review-en.pdf", linkText: "Download Form" },
+            { id: 2, title: "Project Genesis (Projet Genèse)", category: "legal", description: "Free, confidential legal help with welfare, housing, and basic income security.", details: "📍 Montreal | 📞 514-738-2036 | Free services for disadvantaged residents", link: "https://genese.qc.ca/", linkText: "Visit Website" },
+            { id: 3, title: "Éducaloi - Legal Information", category: "legal", description: "Clear, accessible information about contesting social assistance decisions.", details: "Learn about your legal rights in Quebec regarding welfare appeals", link: "https://educaloi.qc.ca/en/capsules/contesting-decision-regarding-social-assistance/", linkText: "Learn More" },
+            { id: 4, title: "Social Solidarity Program (Disability)", category: "disability", description: "Financial support for individuals with disabilities that severely limit employment capacity.", details: "Medical documentation required | Expected to last 12+ months", link: "https://disability.benefitswayfinder.org/quebec/social-solidarity-program-and-basic-income-program/introduction/", linkText: "Check Eligibility" },
+            { id: 5, title: "211 Quebec - Community Resources", category: "emergency", description: "Find emergency financial assistance, food banks, and social services near you.", details: "Search by location | Free service | Multiple resource types", link: "https://www.211qc.ca/", linkText: "Find Resources" },
+            { id: 6, title: "Ko-fi Shop Setup", category: "income", description: "Sell prints, digital products, and offer memberships with 0% fees.", details: "Free to start | Accept tips, memberships, and commissions", link: "https://ko-fi.com/", linkText: "Start Selling" },
+            { id: 7, title: "Print-on-Demand Services", category: "income", description: "Sell art on products (t-shirts, mugs, etc.) with no upfront costs.", details: "Platforms: Redbubble, Society6, Printful, Printify | Free to join", link: "https://www.redbubble.com/", linkText: "Explore POD" },
+            { id: 8, title: "Commission des Services Juridiques (CSJ)", category: "legal", description: "Legal aid services in Quebec - some services offered regardless of financial situation.", details: "11 regional offices across Quebec | Free legal consultation available", link: "https://www.justice.gc.ca/eng/rp-pr/csj-sjc/jsp-sjp/rr03_la13-rr03_aj13/p1_4.html", linkText: "Find Legal Aid" },
+            { id: 9, title: "Remote Work Opportunities", category: "income", description: "Content writing, graphic design, video editing, transcription, and virtual assistant roles.", details: "Low-vocal or non-vocal work | Flexible schedules | Work from home", link: "https://www.upwork.com/", linkText: "Browse Jobs" },
+            { id: 10, title: "Protecteur du Citoyen - Ombudsman", category: "welfare", description: "Dispute resolution for social assistance decisions - 90 days to appeal.", details: "Free service | Independent oversight | Helps resolve disputes", link: "https://protecteurducitoyen.qc.ca/", linkText: "File a Complaint" },
+            { id: 11, title: "Conseil des Arts et des Lettres du Québec (CALQ)", category: "income", description: "Grants and funding for artists and cultural creators in Quebec.", details: "Emergency assistance programs available | Support for artistic development", link: "https://www.calq.gouv.qc.ca/", linkText: "Apply for Grants" },
+            { id: 12, title: "Amazon Merch on Demand", category: "income", description: "Sell custom designs on Amazon with no upfront costs - they handle production and shipping.", details: "Free to join | Amazon handles fulfillment | Passive income potential", link: "https://merch.amazon.com/", linkText: "Start Selling" },
+            { id: 13, title: "Mental Health Support - CLSC", category: "emergency", description: "Local mental health services, therapy, and support groups in Quebec.", details: "Free or low-cost | Multiple locations | Confidential services", link: "https://www.quebec.ca/", linkText: "Find CLSC Near You" },
+            { id: 14, title: "Voice Therapy & Speech-Language Pathology", category: "disability", description: "Professional support for muscle tension dysphonia and voice disorders.", details: "Specialized exercises | Medical documentation | Symptom management", link: "https://my.clevelandclinic.org/health/diseases/muscle-tension-dysphonia", linkText: "Learn About MTD" },
+            { id: 15, title: "Welfare Appeal Process Overview", category: "welfare", description: "Complete guide to contesting a welfare decision in Quebec.", details: "Step-by-step instructions | Legal rights explained | Timeline: 90 days", link: "https://educaloi.qc.ca/en/capsules/contesting-decision-regarding-social-assistance/", linkText: "Read Guide" }
+        ];
+
+        const resourcesDiv = document.getElementById('resources');
+        const searchBox = document.getElementById('searchBox');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        let currentFilter = 'all';
+
+        function render(filter = 'all', searchTerm = '') {
+            resourcesDiv.innerHTML = '';
+            const filtered = resources.filter(r => {
+                const matchFilter = filter === 'all' || r.category === filter;
+                const matchSearch = !searchTerm || r.title.toLowerCase().includes(searchTerm.toLowerCase()) || r.description.toLowerCase().includes(searchTerm.toLowerCase()) || r.details.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchFilter && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                resourcesDiv.innerHTML = '<div class="no-results" style="grid-column: 1/-1;">No results found. Try a different search or filter.</div>';
+                return;
+            }
+
+            filtered.forEach(r => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <span class="category">${r.category.toUpperCase()}</span>
+                    <h3>${r.title}</h3>
+                    <p>${r.description}</p>
+                    <div class="details"><strong>ℹ️ Details:</strong><br>${r.details}</div>
+                    <a href="${r.link}" target="_blank">${r.linkText}</a>
+                `;
+                resourcesDiv.appendChild(card);
+            });
+        }
+
+        searchBox.addEventListener('input', (e) => render(currentFilter, e.target.value));
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                render(currentFilter, searchBox.value);
+            });
+        });
+
+        render();
+    </script>
+</body>
+</html>
